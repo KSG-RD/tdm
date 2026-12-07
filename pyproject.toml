@@ -25,15 +25,21 @@ packages = ["tdm"]
 [tool.hatch.build.hooks.vcs]
 version-file = "tdm/_version.py"
 
+[tool.pytest.ini_options]
+addopts = "--strict-markers -m 'not benchmark'"
+markers = [
+    "benchmark: performance suite; run with `just bench`",
+    "corpus: real files from EXTRA_TEST_DATA; run with `just test-corpus`",
+]
+testpaths = ["tests"]
+
 [dependency-groups]
-dev = ["pytest", "hypothesis", "ruff", "ty", "pydantic>=2"]
+dev = ["pytest", "hypothesis", "pytest-benchmark", "ruff", "ty", "pydantic>=2"]
 
 [tool.ruff]
 line-length = 88
 
 [tool.ruff.lint]
-# Same curated set as the application, so a library change never trips on a rule
-# the app would not have flagged.
 select = [
     "E", "W", "F",
     "I",
