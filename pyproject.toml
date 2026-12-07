@@ -10,7 +10,7 @@ authors = [{ name = "KS Gleitlager GmbH" }]
 [project.optional-dependencies]
 # The spec-translation tests; the reader itself needs neither.
 test = ["pytest", "hypothesis"]
-fixtures = ["pydantic>=2", "numpy"]
+fixtures = ["pydantic>=2.14.4", "numpy"]
 
 [build-system]
 requires = ["hatchling", "hatch-vcs"]
@@ -34,7 +34,7 @@ markers = [
 testpaths = ["tests"]
 
 [dependency-groups]
-dev = ["pytest", "hypothesis", "pytest-benchmark", "ruff", "ty", "pydantic>=2"]
+dev = ["pytest", "hypothesis", "pytest-benchmark", "ruff", "ty", "pydantic>=2.14.4"]
 
 [tool.ruff]
 line-length = 88
