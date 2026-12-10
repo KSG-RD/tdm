@@ -16,7 +16,7 @@ class UnsupportedFormatError(TdmError, ValueError):
 
 
 class UnsupportedRepresentationError(TdmError, NotImplementedError):
-    """A channel uses a storage representation the reader does not implement."""
+    """A channel uses an unknown storage representation."""
 
 
 class UnsupportedValueTypeError(TdmError, NotImplementedError):
