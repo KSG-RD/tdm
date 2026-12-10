@@ -11,6 +11,13 @@ Currently unsupported features:
 - [ ] waveform channels (e.g., LabVIEW attributes `wf_*`)
 - [ ] `eTimeUsi` (16-byte datetime value `DT_DATE`)
 - [ ] `eStringUsi` (variable-length text `DT_STRING`)
+- [ ] custom and third-party representations[^1] (!)
+
+[^1]: NI's spec for the TDM format (and DIAdem) names exactly three
+representations: `explicit`, `implicit_linear`, `raw_linear`. However, other
+exporters may use custom representations, for example `implicit_constant`
+(observed in the wild). Those are not automatically supported and raise
+[`UnsupportedRepresentationError`](https://github.com/KSG-RD/tdm/blob/58f0c9411d4244b2bedca3232269fe0dfeb24f77/tdm/errors.py#L10).
 
 If one of these is encountered, the library will raise one of the exceptions
 in [`errors.py`](https://github.com/KSG-RD/tdm/blob/855f3bca2115961a42fd9d83eb2d63b60a4e3f63/tdm/errors.py)
