@@ -16,17 +16,13 @@ lint:
     {{uv}} run ruff check .
     {{uv}} run ty check
 
-# Run the test suite (committed cases only, no corpus needed)
+# Run the test suite. Set EXTRA_TEST_DATA to include real files from that corpus.
 test:
     {{uv}} run pytest
 
 # Everything CI runs (lint, then tests)
 ci: lint
     @just test
-
-# Run the corpus tests against EXTRA_TEST_DATA (defaults to the committed cases)
-test-corpus corpus="./tests/data":
-    EXTRA_TEST_DATA="$PWD/{{corpus}}" {{uv}} run pytest -m corpus -q
 
 # Run the benchmarks, gated against comparable bench/ records
 bench:

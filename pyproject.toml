@@ -29,7 +29,6 @@ version-file = "tdm/_version.py"
 addopts = "--strict-markers -m 'not benchmark'"
 markers = [
     "benchmark: performance suite; run with `just bench`",
-    "corpus: real files from EXTRA_TEST_DATA; run with `just test-corpus`",
 ]
 testpaths = ["tests"]
 
