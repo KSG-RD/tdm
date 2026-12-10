@@ -1,0 +1,41 @@
+name: Feature request
+description: Suggest a new capability, format feature, or improvement.
+labels: ["feat"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check the unsupported-features list in the README first. Some gaps are
+        already known and just need a use case to justify implementing them.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What are you trying to do, and what gets in the way today?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: What should tdm do? An API sketch is welcome, but optional.
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Workarounds or other approaches you've tried.
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+
+  - type: checkboxes
+    id: contribution
+    attributes:
+      label: Contribution
+      options:
+        - label: I'd be willing to open a PR for this

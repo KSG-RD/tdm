@@ -1,0 +1,111 @@
+name: Bug report
+description: Something isn't working. A file doesn't open, data is wrong, or an error is raised.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a problem. Please don't paste
+        confidential measurement data! (A header-only or synthetic file is enough.)
+
+  - type: input
+    id: tdm-version
+    attributes:
+      label: tdm version
+      description: The release tag or commit you installed. (`tdm.__version__` shows it.)
+      placeholder: "0.1.0, or git abc1234"
+    validations:
+      required: true
+
+  - type: input
+    id: python-version
+    attributes:
+      label: Python version
+      description: Output of `python -VV` (or `uv run python -VV`).
+      placeholder: "3.14.0 (main, ...)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Windows
+        - macOS
+        - Linux
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: os-version
+    attributes:
+      label: OS version
+      placeholder: "Windows 11 24H2, macOS 15.1, Ubuntu 24.04"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: install-method
+    attributes:
+      label: How did you install tdm?
+      options:
+        - Wheel from a release
+        - Installed from git (uv/pip)
+        - Other
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: The actual behaviour, and what you expected instead.
+      placeholder: '`tdm.open("run.tdm")` raises UnsupportedRepresentationError, but ...'
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps-to-reproduce
+    attributes:
+      label: Steps to reproduce
+      description: A minimal, numbered reproduction. Code and file details; link gists if you prefer.
+      placeholder: |
+        1. Download ...
+        2. Run ...
+        3. See error ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: traceback
+    attributes:
+      label: Traceback
+      description: Full traceback, if one was raised. Optional.
+      render: shell
+
+  - type: markdown
+    attributes:
+      value: |
+        ### Sample file (optional)
+
+        TDM attachments must be **zipped** (a `.zip` with the `.tdm` and its
+        `.tdx` files) and attached in a comment after submitting (GitHub rejects
+        `.tdm`/`.tdx` directly). Files contain the measurement data, so only share
+        what you're allowed to share; a header-only export or a generated file
+        that triggers the bug is enough.
+
+  - type: checkboxes
+    id: sample-file
+    attributes:
+      label: Can you share a sample file?
+      options:
+        - label: I can attach a zipped sample in a comment
+        - label: I can share the file privately / on request
+        - label: I can't share the file
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues and this isn't already reported
